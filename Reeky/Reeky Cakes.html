@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reeky Cakes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f5d4f0;
+      color: #333;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      perspective: 1000px; /* for 3D effects */
+    }
+
+    header {
+      background: linear-gradient(135deg, #7b2ca3, #ff7ad9);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+    header img { height: 90px; max-width: 100%; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; transition: all 0.5s ease; }
+    nav a {
+      color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s;
+    }
+    nav a:hover { color: #ffe3fa; }
+
+    .hamburger { display: none; flex-direction: column; cursor: pointer; z-index: 1100; }
+    .hamburger div { width: 25px; height: 3px; background: #fff; margin: 4px 0; transition: 0.4s; }
+    .hamburger.active div:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active div:nth-child(2) { opacity: 0; }
+    .hamburger.active div:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    nav.mobile-active { display: flex; flex-direction: column; width: 100%; margin-top: 15px; animation: slideDown 0.5s ease forwards; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      padding: 120px 20px;
+      background: url('IMG_Landscape.png') center/cover no-repeat;
+      text-align: center; color: #fff; position: relative;
+    }
+    .hero::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 2; opacity: 0; transform: translateY(40px); transition: all 1s ease;
+    }
+    .hero-content.visible { opacity: 1; transform: translateY(0); }
+    .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+    .hero p { font-size: 1.2rem; max-width: 700px; margin: auto; }
+
+    .section-title {
+      text-align: center; font-size: 2rem; margin-top: 70px; margin-bottom: 20px;
+      color: #7b2ca3; font-weight: 700; padding: 0 15px;
+      opacity: 0; transform: translateY(20px); transition: all 1s ease;
+    }
+    .section-title.visible { opacity: 1; transform: translateY(0); }
+
+    .cakes, .small-chops, .gallery-grid, .pricing-grid, .testimonials {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 20px; padding: 30px 20px;
+    }
+
+    .item {
+      background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      text-align: center; transition: transform 0.3s, box-shadow 0.3s; opacity: 0; transform: translateY(20px);
+      transform-style: preserve-3d; /* 3D hover */
+    }
+    .item.visible { opacity: 1; transform: translateY(0); }
+    .item:hover { transform: rotateY(10deg) rotateX(5deg) translateY(-10px); box-shadow: 0 12px 25px rgba(0,0,0,0.25); }
+    .item img { width: 100%; height: 220px; object-fit: cover; }
+    .item h3 { padding: 15px 0; color: #7b2ca3; }
+
+    .gallery-grid img {
+      width: 100%; border-radius: 15px; height: 200px; object-fit: cover;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15); transition: transform 0.4s, box-shadow 0.4s; opacity: 0; transform: scale(0.95);
+    }
+    .gallery-grid img.visible { opacity: 1; transform: scale(1); }
+    .gallery-grid img:hover { transform: scale(1.08) rotateY(3deg); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+
+    .testimonial {
+      background: #fff; padding: 25px; border-radius: 15px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12); font-style: italic;
+      opacity: 0; transform: translateY(20px); transition: all 0.8s ease; transform-style: preserve-3d;
+    }
+    .testimonial.visible { opacity: 1; transform: translateY(0); }
+    .testimonial:hover { transform: rotateY(5deg) translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+    .contact { text-align: center; padding: 70px 20px; }
+    .contact button {
+      padding: 12px 25px; font-size: 1rem; border: none; border-radius: 30px;
+      background: #7b2ca3; color: #fff; cursor: pointer; transition: 0.3s;
+    }
+    .contact button:hover { background: #541c74; }
+
+    .contact-info { margin-top: 30px; font-size: 1rem; line-height: 1.6; color: #000; }
+    .contact-info span { display: block; }
+
+    footer { background: #7b2ca3; color: #fff; text-align: center; padding: 25px 15px; }
+
+    @media (max-width: 1024px) { .hero h1 { font-size: 2.8rem; } .hero p { font-size: 1.1rem; } header { padding: 15px 20px; } }
+    @media (max-width: 768px) {
+      .hero { padding: 100px 15px; } .hero h1 { font-size: 2.4rem; } .hero p { font-size: 1rem; }
+      nav { display: none; width: 100%; } .hamburger { display: flex; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; } .hero p { font-size: 0.9rem; }
+      .item img { height: 180px; } .gallery-grid img { height: 150px; }
+      .contact button { font-size: 0.95rem; padding: 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="IMG_2488-removebg-preview.png" alt="Reeky Cakes Logo" width="170" height="100" />
+  <nav>
+    <a href="#cakes">Cakes</a>
+    <a href="#chops">Small Chops</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <div></div><div></div><div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Crafting Sweet Memories for Every Occasion</h1>
+    <p>Wedding Cakes · Birthday Cakes · Custom Designs · Corporate Small Chops & Event Treats</p>
+  </div>
+</section>
+
+<h2 class="section-title" id="cakes">Our Cakes Collection</h2>
+<section class="cakes">
+  <div class="item"><img src="Single 4steps.png"><h3>Wedding Cakes</h3></div>
+  <div class="item"><img src="WhatsApp Image 2025-11-25 at 9.35.19 PM.jpeg"><h3>Birthday Cakes</h3></div>
+  <div class="item"><img src="WhatsApp Image 2025-11-25 at 9.35.24 PM.jpeg"><h3>Anniversary Cakes</h3></div>
+  <div class="item"><img src="WhatsApp Image 2025-11-25 at 9.35.17 PM.jpeg"><h3>Custom Cakes</h3></div>
+</section>
+
+<h2 class="section-title" id="chops">Small Chops & Premium Treats</h2>
+<section class="small-chops">
+  <div class="item"><img src="WhatsApp Image 2025-11-25 at 9.55.26 PM.jpeg"><h3>Corporate Platters</h3></div>
+  <div class="item"><img src="WhatsApp Image 2025-11-25 at 9.35.25 PM2.jpeg"><h3>Mini Event Platters</h3></div>
+  <div class="item"><img src="WhatsApp Image 2025-11-25 at 9.55.26 PM2.jpeg"><h3>Party Trays</h3></div>
+</section>
+
+<h2 class="section-title" id="gallery">Gallery</h2>
+<section class="gallery-grid">
+  <img src="WhatsApp Image 2025-11-25 at 9.35.23 PM.jpeg" />
+  <img src="WhatsApp Image 2025-11-25 at 9.35.25 PM.jpeg" />
+  <img src="WhatsApp Image 2025-11-25 at 9.55.26 PM2.jpeg" />
+  <img src="WhatsApp Image 2025-11-25 at 9.35.25 PM2.jpeg" />
+</section>
+
+<h2 class="section-title" id="testimonials">Customer Testimonials</h2>
+<section class="testimonials">
+  <div class="testimonial">“Reeky Cakes made my wedding day unforgettable. The cake was a masterpiece!” — ★★★★★</div>
+  <div class="testimonial">“Professional service and amazing taste. Highly recommend!” — ★★★★★</div>
+  <div class="testimonial">“Their small chops elevated our corporate meeting. Everyone loved them!” — ★★★★★</div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Place an Order</h2>
+  <p>Click the button below to order instantly on WhatsApp.</p>
+  <a href="https://api.whatsapp.com/send/?phone=%2B2349077409382&text&type=phone_number&app_absent=0" target="_blank">
+    <button>Order on WhatsApp</button>
+  </a>
+  <div class="contact-info"">
+    <span>📍 Address: 20 Oremeji Alekuwodo street Osogbo</span>
+    <span>📞 Phone: +234 907 740 9382</span>
+    <span>✉ Email: inaolajiolaide@gmail.com</span>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Reeky Cakes — Bringing Sweetness to Life</p>
+</footer>
+
+<script>
+  function toggleMenu(hamburger) {
+    const nav = document.querySelector('header nav');
+    nav.classList.toggle('mobile-active');
+    hamburger.classList.toggle('active');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.hero-content, .section-title, .item, .gallery-grid img, .testimonial').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      const nav = document.querySelector('header nav');
+      if(nav.classList.contains('mobile-active')) nav.classList.remove('mobile-active');
+      document.querySelector('.hamburger').classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>
